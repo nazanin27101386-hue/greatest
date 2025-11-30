@@ -1,0 +1,911 @@
+
+/* صفحه محصول */
+.product-detail-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto ;
+    padding-inline: clamp(16px, 5vw, 48px); /* فاصله پویا از دیواره مرورگر */
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 15px;
+  }
+  
+  
+  
+  
+  .product-detail-page > * {
+    max-height: 100%;
+    overflow: hidden;
+  }
+  
+  
+  
+  .product-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  
+  
+  
+  .main-image-box img {
+    width: 100%;
+    margin-top: 10px;
+    max-width: 400px;
+    border-radius: 12px;
+    margin-top: 30px;
+    margin-right: 50px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    box-shadow:
+    0 0 11px rgba(0, 106, 255, 0.6)!important;
+    transition: transform 0.3s, box-shadow 0.4s ease;
+  }
+  
+  .main-image-box img:hover {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 15px rgba(0, 170, 255, 0.6),   /* نور آبی اطراف */
+      0 0 30px rgba(0, 98, 255, 0.4);   /* پخش نور بیشتر */
+  }
+  
+  
+  /* گالری تصاویر */
+  .thumb-gallery {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    
+  }
+  .thumb-gallery img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    box-shadow:
+    0 0 10px rgba(0, 106, 255, 0.6)!important;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .thumb-gallery img:hover {
+    transform: scale(1.1);
+  }
+  
+  /* اطلاعات محصول */
+  .product-info1 {
+    text-align: right;
+  }
+  .product-info1 h1 {
+    font-size: 24px;
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+    color: #333;
+  }
+  body.dark-mode .product-info1 h1{
+    color: #006aff !important; /* خاکستری کم‌رنگ هماهنگ با دارک‌مود */
+  }
+  body.dark-mode .product-info1 p{
+    color: #666 !important; /* خاکستری کم‌رنگ هماهنگ با دارک‌مود */
+  }
+  .product-info1 p {
+    font-size: 15px;
+    color: #666;
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+    margin-top: 4px;
+  }
+  .offer-text {
+    font-size: 14px;
+    color: #757575;
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+    margin-top: 8px;
+  }
+  
+  /* رنگ‌ها */
+  .color-picker {
+    margin-top: -30px;
+    
+  }
+  .color-picker h4 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #242424;
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+  }
+  .colors {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .color-circle {
+    width: 1.8em;
+    height: 1.8em;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ccc;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .color-circle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px #aaa;
+  }
+  .color-circle.selected {
+    box-shadow: 0 0 0 3px #333;
+    border-color: #333;
+  }
+  
+  /* سایزها */
+  .size-picker h4 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #242424;
+    margin-top: 10px;
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+  }
+  .sizes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .size-box {
+    padding: 8px 16px;
+    background: #444;
+    color: #efefef;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    font-weight: bold;
+  }
+  .size-box:hover {
+    background-color: #555;
+  }
+  .size-box.selected {
+    background-color: #aaa;
+    color: #222;
+    border-color: rgb(0, 0, 0);
+  }
+  
+  /* مربع خرید */
+  .purchase-box {
+    background: #fff;
+    border: 2px dashed #007bff !important;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    max-width: 300px;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+  .price2 {
+    font-size: 20px;
+    color: #005eff !important;
+    font-weight: bold;
+    margin-top: 1px;
+    margin-bottom: 1px;
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+  }
+  body.dark-mode .price2 {
+    color: #005eff !important; /* خاکستری کم‌رنگ هماهنگ با دارک‌مود */
+  }
+  .quantity-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: #f8f8f8;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  body.dark-mode .quantity-control {
+    box-shadow: 0 0px 10px rgba(0, 47, 255, 0.307);
+  }
+  .quantity-control button {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #e0e0e0, #ffffff);
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+  body.dark-mode .quantity-control button{
+    background:  #161616 ;
+    box-shadow: 0 0px 10px rgba(0, 68, 255, 0.545);
+  }
+  .quantity-control button:hover {
+    background: linear-gradient(145deg, #d0d0d0, #f0f0f0);
+    transform: scale(1.05);
+  }
+  #qty {
+    min-width: 30px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #444;
+  }
+  .total-price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #222;
+      font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+  }
+  body.dark-mode .offer-text{
+    color: #555555 !important;
+  }
+  /* From Uiverse.io by vinodjangid07 */ 
+  .CartBtn {
+    width: 140px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    background-color: rgb(0, 115, 255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition-duration: .5s;
+    overflow: hidden;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.103);
+    position: relative;
+  }
+  body.dark-mode .CartBtn {
+    background-color: rgb(0, 115, 255) !important;
+  }
+  body.dark-mode .text {
+    color: rgb(17, 17, 17) !important;
+  }
+  .IconContainer {
+    position: absolute;
+    left: -50px;
+    width: 30px;
+    height: 30px;
+    background-color: transparent;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 2;
+    transition-duration: .5s;
+  }
+  
+  .icon {
+    border-radius: 1px;
+  }
+  
+  .text {
+    height: 100%;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(17, 17, 17);
+    z-index: 1;
+    transition-duration: .5s;
+    font-size: 1.04em;
+    font-weight: 600;
+  }
+  
+  .CartBtn:hover .IconContainer {
+    transform: translateX(58px);
+    border-radius: 40px;
+    transition-duration: .5s;
+  }
+  
+  .CartBtn:hover .text {
+    transform: translate(10px,0px);
+    transition-duration: .5s;
+  }
+  
+  .CartBtn:active {
+    transform: scale(0.95);
+    transition-duration: .5s;
+  }
+  
+  /* مودال گالری */
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    z-index: 999;
+  }
+  .modal img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 12px;
+  }
+  .hidden {
+    display: none;
+  }
+  .prev-btn,
+  .next-btn,
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .close-btn {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+  }
+  @media screen and (max-width: 920px) {
+
+    .product-box {
+      display: flex;              /* اضافه شد تا مطمئن باشیم در media query حفظ می‌شود */
+      flex-direction: column;     /* باکس‌ها زیر هم قرار می‌گیرند */
+      align-items: center;        /* وسط‌چین شدن محتوا */
+      gap: 40px;                  /* فاصله بین آیتم‌ها */
+      width: 100%;                /* بهتر از محدود کردن با max-width: 50% */
+      max-width: 600px;           /* حد نهایی مناسب برای تبلت یا موبایل بزرگ */
+      margin: 0 auto;             /* وسط‌چین کل باکس */
+      padding: 0;                 /* حذف پدینگ برای جلوگیری از فشرده شدن عکس */
+      box-sizing: border-box;     /* سازگاری بهتر با ابعاد */
+    }
+  
+    .main-image-box img {
+      display: block;
+      margin: 40px auto 20px auto; /* خلاصه‌تر */
+      width: 100%;
+      max-width: clamp(240px, 60%, 320px); /* واکنش‌گرا و زیبا */
+      height: auto;               /* جلوگیری از کشیدگی تصویر */
+      object-fit: contain;        /* حفظ تناسب عکس */
+    }
+  
+  
+  
+    .thumb-gallery {
+      justify-content: center;
+      margin: 0 auto;
+    }
+  
+    .product-info1 {
+      text-align: center;
+      width: 100%;
+      max-width: 600px;
+    }
+  
+    .product-info1 h1 {
+      font-size: 22px;
+    }
+  
+    .product-info1 p,
+    .offer-text {
+      font-size: 14px;
+    }
+  
+    .color-picker,
+    .size-picker {
+      text-align: center;
+      margin-top: 0;
+    }
+  
+    .colors,
+    .sizes {
+      justify-content: center;
+    }
+  
+    .purchase-box {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  
+    .CartBtn {
+      width: 100%;
+      max-width: 300px;
+    }
+  
+    .quantity-control {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+  @media screen and (max-width: 600px) {
+    .product-detail-page {
+      margin: 30px auto 10px;
+  
+      height: auto;
+    }
+  .main-image-box{
+    margin-top: 29px;
+    margin-bottom: 30px
+  }
+    .product-info1 h1 {
+      font-size: 20px;
+    }
+  
+    .thumb-gallery img {
+      width: 64px;
+      height: 64px;
+    }
+  
+    .size-box {
+      font-size: 13px;
+      padding: 6px 12px;
+    }
+  
+    .color-circle {
+      width: 1.4em;
+      height: 1.4em;
+    }
+  
+    .CartBtn {
+      height: 44px;
+      font-size: 14px;
+    }
+  
+    .text {
+      font-size: 0.95em;
+    }
+  
+    .quantity-control {
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+  
+    .quantity-control button {
+      width: 100%;
+    }
+  }
+  
+  
+  /* ساختار کلی تب‌ها */
+  .compact-tabs {
+    direction: rtl;
+    max-width: 1210px;
+    margin: 40px auto;
+    padding: 20px;
+    background: rgb(255, 255, 255);
+    border-radius: 12px;
+    box-shadow: 0 1px 15px rgba(0, 106, 255, 0.379);
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+  }
+  
+  /* دکمه‌های تب */
+  .tab-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .tab-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #eaf3ff;
+    color: #0051ff;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+    transition: background 0.3s ease;
+  }
+  body.dark-mode .tab-buttons button {
+    background-color: #747474 !important;
+    color: #0033a2 !important;
+  }
+  .tab-buttons button:hover {
+    background-color: #c3d8ff;
+  }
+  body.dark-mode .tab-buttons button:hover {
+    background-color: #c3d8ff !important;
+  }
+  .tab-buttons button.active {
+    background-color: #006aff;
+    color: #c4d9ff;
+  }
+  body.dark-mode .tab-buttons button.active {
+    background-color: #006aff !important;
+    color: #c4d9ff !important;
+  }
+  /* محتوای تب‌ها */
+  .tab-content {
+    padding: 10px;
+  }
+  
+  .tab-panel {
+    display: none;
+  }
+  
+  .tab-panel.active {
+    display: block;
+  }
+  
+  /* آیتم‌های مشخصات */
+  .spec-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .spec-item .label {
+    font-weight: bold;
+    color: #444;
+  }
+  
+  .spec-item .value {
+    color: #666;
+  }
+  
+  /* فرم دیدگاه */
+  .review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .review-form input,
+  .review-form textarea {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+  body.dark-mode .review-form button {
+    background-color: #747474 !important;
+    color: #0033a2 !important;
+  }
+  .review-form button {
+    background-color: #004cff;
+    color: rgb(216, 229, 255);
+    border: none;
+    font-family: 'Tunisia Bd MRT', 'Gill Sans', sans-serif;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .review-form button:hover {
+    color: #0059ff;
+    background-color: #e3eaff;
+  }
+  
+  /* دیدگاه‌ها */
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  body.dark-mode .review {
+    background: #3636365d !important;
+  }
+  .review {
+    background: #8abfff5d;
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: 0 1px 4px rgba(0, 60, 255, 0.244);
+  }
+  
+  /* حالت موبایل */
+  @media (max-width: 600px) {
+    .compact-tabs {
+      padding: 16px;
+    }
+  
+    .tab-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .tab-buttons button {
+      width: 100%;
+      text-align: center;
+    }
+  
+    .spec-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .spec-item .label,
+    .spec-item .value {
+      font-size: 14px;
+    }
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+   
+  
+  
+  /*مشخصات*/
+  #specs .spec-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  #specs .spec-item:last-child {
+    border-bottom: none;
+  }
+  
+  #specs .label {
+    font-weight: bold;
+    color: #333;
+  }
+  
+  #specs .value {
+    color: #666;
+  }
+  #intro p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  /* دکمه‌های تب در حالت موبایل */
+  @media (max-width: 768px) {
+    .tab-buttons {
+      display: flex;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      gap: 12px;
+      padding: 8px;
+      scrollbar-width: thin; /* برای فایرفاکس */
+    }
+  
+    .tab-buttons::-webkit-scrollbar {
+      height: 6px;
+    }
+  
+    .tab-buttons::-webkit-scrollbar-thumb {
+      background-color: #ccc;
+      border-radius: 4px;
+    }
+  
+    .tab-buttons button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 10px 16px;
+      font-size: 15px;
+      border-radius: 8px;
+      background-color: #eee;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+  
+    .tab-buttons button.active {
+      background-color: #242424;
+      color: white;
+    }
+  }
+  
+  
+  /*فروشگاه*/
+  
+  
+  .shop-container {
+    display: flex;
+    padding: 2rem;
+    gap: 2rem;
+  }
+  /* بخش فیلترها */
+  .filters {
+    width: 280px;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.07);
+    font-family: 'Vazir', sans-serif;
+    color: #333;
+  }
+  
+  .filters h2 {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    color: #000;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 0.5rem;
+  }
+  
+  .filters label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  
+  .categories {
+    margin-top: 1.5rem;
+  }
+  
+  .category-toggle {
+    background: linear-gradient(to right, #333, #000);
+    color: white;
+    border: none;
+    padding: 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+  }
+  
+  .category-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.5rem;
+    display: none;
+    background: #f2f2f2;
+    border-radius: 8px;
+    padding: 0.5rem;
+  }
+  
+  .category-toggle:focus + .category-list,
+  .category-toggle:hover + .category-list {
+    display: block;
+  }
+  
+  .category-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #ddd;
+    color: #555;
+    font-size: 0.9rem;
+  }
+  
+  /* بخش محصولات */
+  body {
+    margin: 0;
+    font-family: "Vazirmatn", sans-serif;
+    background-color: #f5f5f5;
+    direction: rtl;
+  }
+  
+  .layout {
+    display: flex;
+    gap: 32px;
+    padding: 32px;
+    align-items: flex-start;
+  }
+  
+  .filters {
+    width: 260px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  
+  .filter-group {
+    margin-bottom: 24px;
+  }
+  
+  .filter-group h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  
+  .color-options {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .color {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    cursor: pointer;
+  }
+  
+  .black { background: #000; }
+  .dark-gray { background: #555; }
+  .gray { background: #999; }
+  .light-gray { background: #ccc; }
+  .white { background: #fff; }
+  
+  .products {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+  }
+  
+  .products-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+  }
+  
+  .products-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+  
+  .products-card img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .products-card button {
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .products-card button:hover {
+    background-color: #e91e63;
+  }
+  
+  @media (max-width: 768px) {
+    .layout {
+      flex-direction: column;
+    }
+  
+    .filters {
+      width: 100%;
+      margin-bottom: 24px;
+    }
+  }
+  .filter-icon {
+    width: 48px;
+    height: 48px;
+  }
+  
+  
+  .shop-topbar {
+    display: flex;
+    justify-content: center; /* همه رو وسط بچین */
+    align-items: center;
+    gap: 450px; /* فاصله بین آیتم‌ها */
+    font-size: 14px;
+    color: #666666;
+    margin-top: 20px;
+    direction: rtl;
+  }
+  
+  .shop-topbar > div {
+    white-space: nowrap; /* جلوگیری از شکستن متن */
+  }
+  
+  
+  
+  

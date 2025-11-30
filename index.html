@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>پیش‌نمایش قالب — نآزاستور</title>
+
+  <!-- فونت فارسی -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS (فایل preview.css) -->
+  <link rel="stylesheet" href="./assets/css/preview.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <h1 id="hero-title">
+          معرفی قالب فروشگاهی HTML<br>
+          <span>نآزاستور</span>
+        </h1>
+
+        <p class="lead">
+          قالب HTML فروشگاهی با طراحی مدرن و مینیمال — مخصوص برندهای حرفه‌ای با رابط کاربری ساده، واکنش‌گرا و سریع.
+        </p>
+
+        <div class="actions">
+          <a href="./pages/main.html"><button class="btn" id="openPreview">پیش نمایش</button></a> 
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش پیش‌نمایش زنده (همان که الان داری) -->
+    <section class="section" aria-labelledby="live-title">
+      <h2 id="live-title">پیش‌نمایش زنده صفحات</h2>
+      <p class="sub">نگاهی کوتاه به صفحات مهم قالب — برای دیدن کامل روی هر تصویر کلیک کن.</p>
+
+      <div class="grid" id="grid-6">
+        <!-- کارت‌های نمونه ثابت (تو قبلاً داشتی) -->
+        <div class="card" onclick="location.href='./pages/main.html'">
+          <div class="thumb">
+            <img src="./assets/images/preview/index.png" alt="صفحه اصلی">
+          </div>
+          <div class="page-name">صفحه اصلی</div>
+        </div>
+        <div class="card" onclick="location.href='./pages/store.html'">
+          <div class="thumb">
+            <img src="./assets/images/preview/store.png" alt="فروشگاه">
+          </div>
+          <div class="page-name">فروشگاه</div>
+        </div>
+        <div class="card" onclick="location.href='./pages/user-account.html'">
+          <div class="thumb">
+            <img src="./assets/images/preview/user-account.png" alt="پنل کاربری">
+          </div>
+          <div class="page-name">پنل کاربری</div>
+        </div>
+        <div class="card" onclick="location.href='./pages/cart-page.html'">
+          <div class="thumb">
+            <img src="./assets/images/preview/cart-page.png" alt="سبد خرید">
+          </div>
+          <div class="page-name">سبد خرید</div>
+        </div>
+        <div class="card" onclick="location.href='./pages/product-detail.html'">
+          <div class="thumb">
+            <img src="./assets/images/preview/product-detail.png" alt="جزئیات محصول">
+          </div>
+          <div class="page-name">جزئیات محصول</div>
+        </div>
+        <div class="card" onclick="location.href='./pages/loading.html'">
+          <div class="thumb">
+            <img src="./assets/images/preview/loading.png" alt="لودینگ">
+          </div>
+          <div class="page-name">لودینگ</div>
+        </div>
+        <div class="card" onclick="location.href='./pages/404.html'">
+          <div class="thumb">
+            <img src="./assets/images/preview/404.png" alt="خطای404">
+          </div>
+          <div class="page-name">خطای404</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش دوم: 22 کارت که با JS ساخته می‌شوند -->
+    <section class="section" aria-labelledby="more-title">
+      <h2 id="more-title">پیش‌نمایش صفحات بیشتر</h2>
+      <p class="sub">سایر صفحات قالب — تعداد: 22</p>
+
+      <!-- کانتینر کلی که وقتی مودال باز شد تار می‌شود -->
+      <div id="content-wrap">
+        <div class="grid" id="grid-22" aria-live="polite"></div>
+      </div>
+
+      <!-- لایت‌باکس / مودال -->
+      <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="lb-overlay" data-action="close"></div>
+        <div class="lb-panel" role="document" aria-labelledby="lb-caption">
+          <button class="lb-close" aria-label="بستن پیش‌نمایش" data-action="close">&times;</button>
+          <div class="lb-img-wrap">
+            <img id="lb-image" src="" alt="">
+          </div>
+          <div id="lb-caption" class="lb-caption"></div>
+          <div class="lb-actions">
+            <a id="lb-open-page"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+<script>
+  
+  
+
+/* ../assets/js/script.js
+   ساخت گرید 22 کارت و مدیریت لایت‌باکس (بدون دکمه "باز کردن صفحه")
+*/
+
+document.addEventListener('DOMContentLoaded', () => {
+
+// === آرایه صفحات (22 آیتم) - مسیر عکس‌ها و عنوان‌ها را بر اساس پروژه‌ات تنظیم کن ===
+const pages = [
+  { title: 'فرم ورود', src: './assets/images/preview/login.png'},
+  { title: 'کده otp', src: './assets/images/preview/otp.png'},
+  { title: 'تغییر رمز عبور', src: './assets/images/preview/password.png'},
+  { title: 'ورود با رمز عبور', src: './assets/images/preview/new-password.png'},
+  { title: 'اطلاعات حساب کاربری', src: './assets/images/preview/information.png'},
+  { title: 'آدرس ها', src: './assets/images/preview/address.png'},
+  { title: 'آلرت ها', src: './assets/images/preview/alret.png'},
+  { title: 'وبلاگ', src: './assets/images/preview/blog.png'},
+  { title: 'جزئیات وبلاگ', src: './assets/images/preview/blog-details.png'},
+  { title: 'سبد خرید', src: './assets/images/preview/cart-page.png'},
+  { title: 'ثبت مشخصات و پرداخت', src: './assets/images/preview/checkout.png'},
+  { title: 'ارتباط با ما', src: './assets/images/preview/connect.png'},
+  { title: 'سبد خرید خالی', src: './assets/images/preview/cart.png'},
+  { title: 'پرداخت ناموفق', src: './assets/images/preview/fail.png'},
+  { title: 'پرداخت موفق', src: './assets/images/preview/success.png'},
+  { title: 'مورد علاقه ها', src: './assets/images/preview/favorite.png'},
+  { title: 'پرداخت نهایی', src: './assets/images/preview/fainal.png'},
+  { title: 'فاکتور فروش', src: './assets/images/preview/invoice.png'},
+  { title: 'پیام ها', src: './assets/images/preview/messages.png'},
+  { title: 'سفارش ها', src: './assets/images/preview/orders.png'},
+  { title: 'سوالات', src: './assets/images/preview/quastion.png'},
+  { title: 'در حال تعمیر', src: './assets/images/preview/repair.png'},
+];
+
+// DOM refs
+const grid = document.getElementById('grid-22');
+const lightbox = document.getElementById('lightbox');
+const lbImage = document.getElementById('lb-image');
+const lbCaption = document.getElementById('lb-caption');
+const overlay = lightbox ? lightbox.querySelector('.lb-overlay') : null;
+const closeBtn = lightbox ? lightbox.querySelector('.lb-close') : null;
+const panel = lightbox ? lightbox.querySelector('.lb-panel') : null;
+let lastFocused = null;
+
+if (!grid) {
+  console.warn('عنصر با id="grid-22" پیدا نشد.');
+  return;
+}
+if (!lightbox || !lbImage || !lbCaption) {
+  console.warn('یکی از عناصر لایت‌باکس موجود نیست (lightbox, lb-image, lb-caption).');
+  return;
+}
+
+// پاکسازی در صورت وجود
+grid.innerHTML = '';
+
+// ساخت کارت‌ها
+pages.forEach((p, idx) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', `پیش‌نمایش ${p.title}`);
+
+  const thumb = document.createElement('div');
+  thumb.className = 'thumb';
+  const img = document.createElement('img');
+  img.loading = 'lazy';
+  img.src = p.src;
+  img.alt = `پیش‌نمایش ${p.title}`;
+  img.onerror = function() { this.onerror = null; this.src = '../assets/images/preview/placeholder.png'; };
+  thumb.appendChild(img);
+
+  const name = document.createElement('div');
+  name.className = 'page-name';
+  name.textContent = p.title;
+
+  card.appendChild(thumb);
+  card.appendChild(name);
+
+  // باز کردن لایت‌باکس با کلیک
+  card.addEventListener('click', () => openLightbox(idx));
+  // پشتیبانی از کیبورد (Enter / Space)
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLightbox(idx);
+    }
+  });
+
+  grid.appendChild(card);
+});
+
+// تابع باز کردن لایت‌باکس (اصلاح‌شده؛ بدون lbOpenPage)
+function openLightbox(index) {
+  const p = pages[index];
+  if (!p) return;
+  lastFocused = document.activeElement;
+
+  // set image + caption
+  lbImage.src = p.src;
+  lbImage.alt = `پیش‌نمایش ${p.title}`;
+  lbCaption.textContent = p.title;
+
+  // نمایش مودال و blur کردن محتوا
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  const contentWrap = document.getElementById('content-wrap');
+  if (contentWrap) contentWrap.setAttribute('aria-hidden', 'true');
+
+  // فوکوس روی دکمه بستن
+  if (closeBtn) closeBtn.focus();
+}
+
+// تابع بستن لایت‌باکس
+function closeLightbox() {
+  lightbox.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  const contentWrap = document.getElementById('content-wrap');
+  if (contentWrap) contentWrap.setAttribute('aria-hidden', 'false');
+
+  // بازگرداندن فوکوس به آخرین عنصر
+  if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+
+  // (اختیاری) پاک کردن src برای آزادسازی حافظه
+  // lbImage.src = '';
+}
+
+// جلوگیری از بستن وقتی داخل پنل کلیک می‌کنیم
+if (panel) {
+  panel.addEventListener('click', (e) => e.stopPropagation());
+}
+
+// کلیک روی دکمه بستن -> بستن مودال
+if (closeBtn) {
+  closeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeLightbox();
+  });
+}
+
+// کلیک روی overlay -> بستن مودال
+if (overlay) {
+  overlay.addEventListener('click', () => {
+    closeLightbox();
+  });
+}
+
+// بستن با کلید Esc
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightbox.getAttribute('aria-hidden') === 'false') {
+    e.preventDefault();
+    closeLightbox();
+  }
+});
+
+// (اختیاری) اگر می‌خواهی کلیک روی هر چیزی با data-action="close" هم کار کند:
+document.addEventListener('click', (e) => {
+  const target = e.target.closest && e.target.closest('[data-action="close"]');
+  if (target) closeLightbox();
+});
+
+});
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+    <footer class="footer">
+      © 2025 نآزاستور — تمامی حقوق محفوظ است.
+    </footer>
+  </div>
+
+</body>
+</html>
